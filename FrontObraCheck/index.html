@@ -30,6 +30,7 @@
       <nav class="nav-links">
         <a href="#" class="active">Início</a>
         <a href="#obras">Obras</a>
+        <a href="#assistente">Assistente IA</a>
         <a href="#fiscalizar">Fiscalizar</a>
         <a href="#" class="btn-admin">Área Restrita</a>
       </nav>
@@ -374,6 +375,30 @@
       </div>
     </section>
 
+    <section id="assistente" class="assistant-section" aria-labelledby="assistant-title">
+      <div class="assistant-heading">
+        <div>
+          <h2 id="assistant-title">Assistente ObraCheck</h2>
+          <p>Tire dúvidas sobre as obras cadastradas em Recife.</p>
+        </div>
+        <span class="assistant-badge">IA sobre obras</span>
+      </div>
+
+      <div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <p class="assistant-message assistant-message--bot">Olá! Posso ajudar com informações das obras cadastradas. O que você gostaria de saber?</p>
+      </div>
+
+      <form id="assistant-form" class="assistant-form">
+        <label class="sr-only" for="assistant-question">Sua pergunta sobre as obras</label>
+        <textarea id="assistant-question" name="pergunta" rows="2" maxlength="2000"
+          placeholder="Ex.: Quais obras estão em andamento em Boa Viagem?" required></textarea>
+        <div class="assistant-form-footer">
+          <span id="assistant-status" class="assistant-status" role="status">Até 2000 caracteres</span>
+          <button id="assistant-submit" class="assistant-submit" type="submit">Enviar pergunta</button>
+        </div>
+      </form>
+    </section>
+
   </main>
 
   <!-- 5. RODAPÉ -->
@@ -381,6 +406,74 @@
     <span>ObraCheck • Projeto Extensionista (UNIT) — Transparência e Controle Social</span>
     <span>Protótipo Front-End Estático (HTML5 + CSS3)</span>
   </footer>
+
+  <script>
+    (() => {
+      const apiBase = window.location.protocol === "file:"
+        ? "http://localhost:8080"
+        : window.location.port === "8080"
+          ? ""
+          : `${window.location.protocol}//${window.location.hostname}:8080`;
+      const form = document.getElementById("assistant-form");
+      const questionInput = document.getElementById("assistant-question");
+      const messages = document.getElementById("assistant-messages");
+      const status = document.getElementById("assistant-status");
+      const submit = document.getElementById("assistant-submit");
+
+      function addMessage(text, kind) {
+        const message = document.createElement("p");
+        message.className = `assistant-message assistant-message--${kind}`;
+        message.textContent = text;
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const pergunta = questionInput.value.trim();
+        if (!pergunta) {
+          questionInput.focus();
+          return;
+        }
+
+        addMessage(pergunta, "user");
+        questionInput.value = "";
+        questionInput.disabled = true;
+        submit.disabled = true;
+        status.textContent = "Consultando as obras...";
+
+        try {
+          const response = await fetch(`${apiBase}/api/ia/perguntar`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ pergunta })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            if (response.status === 503) {
+              throw new Error("O assistente está indisponível porque a chave da API não foi configurada no servidor.");
+            }
+            if (response.status === 400) {
+              throw new Error(data.erro || "Confira sua pergunta e tente novamente.");
+            }
+            throw new Error(data.erro || "Não foi possível consultar o assistente agora. Tente novamente.");
+          }
+          addMessage(data.resposta || "O assistente não retornou uma resposta.", "bot");
+          status.textContent = "Até 2000 caracteres";
+        } catch (error) {
+          const mensagem = error instanceof TypeError
+            ? "Não foi possível conectar ao servidor. Verifique se o ObraCheck está em execução e tente novamente."
+            : error.message;
+          addMessage(mensagem, "error");
+          status.textContent = "Falha ao consultar";
+        } finally {
+          questionInput.disabled = false;
+          submit.disabled = false;
+          questionInput.focus();
+        }
+      });
+    })();
+  </script>
 
 </body>
 

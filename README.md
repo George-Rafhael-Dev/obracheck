@@ -105,3 +105,34 @@ Projeto acadêmico desenvolvido para promover transparência e facilitar o acomp
 ## 📄 Licença
 
 Projeto desenvolvido para fins acadêmicos.
+
+## API de IA
+
+O backend oferece um assistente que responde perguntas sobre as obras cadastradas, usando a API Gemini.
+
+Configure a chave no ambiente antes de iniciar o Spring Boot (PowerShell):
+
+```powershell
+$env:SPRING_DATASOURCE_PASSWORD="senha-do-postgres"
+$env:GEMINI_API_KEY="sua-chave"
+$env:GEMINI_MODEL="gemini-3.5-flash-lite" # opcional
+mvn spring-boot:run
+```
+
+Envie uma pergunta para `POST /api/ia/perguntar`:
+
+```json
+{
+  "pergunta": "Quais obras estão em andamento no bairro de Boa Viagem?"
+}
+```
+
+Resposta:
+
+```json
+{
+  "resposta": "..."
+}
+```
+
+Sem `GEMINI_API_KEY`, o endpoint retorna HTTP 503. Perguntas vazias ou com mais de 2000 caracteres retornam HTTP 400. Crie sua chave no Google AI Studio e mantenha-a no ambiente do servidor; não a envie pelo frontend.
