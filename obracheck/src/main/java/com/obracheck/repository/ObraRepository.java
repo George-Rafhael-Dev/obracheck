@@ -29,5 +29,3 @@ public interface ObraRepository extends JpaRepository<Obra, Long> {
     );
 }
 
-//Ele permite pesquisar obras utilizando vários filtros ao mesmo tempo. 
-// Por exemplo, o usuário pode selecionar Boa Viagem e Em andamento para encontrar somente as obras que correspondem aos dois critérios.

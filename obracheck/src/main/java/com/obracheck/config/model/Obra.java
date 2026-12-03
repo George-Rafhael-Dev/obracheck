@@ -1,4 +1,3 @@
-
 package com.obracheck.config.model;
 
 import java.time.LocalDate;
