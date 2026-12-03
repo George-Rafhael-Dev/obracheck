@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ObraCheck — Acompanhamento e Fiscalização de Obras Públicas em Recife</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- 1. CABEÇALHO -->
+  <header class="topbar">
+    <div class="topbar-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">OC</div>
+        <div class="brand-text">
+          <strong>ObraCheck</strong>
+          <span>Transparência Pública • Recife/PE</span>
+        </div>
+      </a>
+
+      <!-- RF 03: Pesquisa por nome, endereço ou bairro -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="busca-obras" type="text" placeholder="Pesquisar obra, endereço ou bairro em Recife..." />
+      </div>
+
+      <nav class="nav-links">
+        <a href="#" class="active">Início</a>
+        <a href="#obras">Obras</a>
+        <a href="#fiscalizar">Fiscalizar</a>
+        <a href="#" class="btn-admin">Área Restrita</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. CONTEÚDO PRINCIPAL -->
+  <main class="main-wrapper">
+
+    <!-- BLOCO SUPERIOR: MAPA + FILTROS LATERAIS -->
+    <section class="top-grid">
+
+      <!-- Mapa ilustrativo de Recife -->
+      <div class="card-box map-panel">
+        <div class="map-grid-lines"></div>
+        <div class="map-river"></div>
+        <div class="map-coast"></div>
+
+        <!-- Nomes de bairros de Recife -->
+        <span class="map-label" style="top: 24%; left: 26%;">Casa Forte</span>
+        <span class="map-label" style="top: 32%; left: 52%;">Torre</span>
+        <span class="map-label" style="top: 52%; left: 40%;">Recife</span>
+        <span class="map-label" style="top: 74%; left: 25%;">Imbiribeira</span>
+        <span class="map-label" style="top: 76%; left: 54%;">Boa Viagem</span>
+
+        <!-- Legenda padronizada conforme RN 04 -->
+        <div class="map-legend">
+          <div class="legend-item"><span class="dot andamento"></span> Em andamento</div>
+          <div class="legend-item"><span class="dot planejada"></span> Planejada</div>
+          <div class="legend-item"><span class="dot suspensa"></span> Suspensa</div>
+          <div class="legend-item"><span class="dot concluida"></span> Concluída</div>
+        </div>
+
+        <!-- Controles de zoom -->
+        <div class="map-zoom">
+          <span>+</span>
+          <span>−</span>
+        </div>
+
+        <!-- Pinos espalhados pelo mapa -->
+        <span class="pin" style="background: var(--status-planejada); top: 30%; left: 19%;"></span>
+        <span class="pin" style="background: var(--status-concluida); top: 28%; left: 38%;"></span>
+        <span class="pin" style="background: var(--status-suspensa); top: 56%; left: 23%;"></span>
+        <span class="pin" style="background: var(--status-suspensa); top: 58%; left: 37%;"></span>
+        <span class="pin" style="background: var(--status-concluida); top: 68%; left: 44%;"></span>
+        <span class="pin" style="background: var(--status-planejada); top: 24%; left: 68%;"></span>
+        <span class="pin active-pin" style="background: var(--status-andamento); top: 62%; left: 60%;"></span>
+
+        <!-- Card de destaque sobre o pino selecionado -->
+        <div class="map-popup">
+          <div class="map-popup-thumb">Carregando...</div>
+          <div class="map-popup-info">
+            <h4>Carregando obra...</h4>
+            <p>Bairro: —</p>
+            <p>Status: —</p>
+            <p>Progresso: —</p>
+          </div>
+        </div>
+
+        <div class="map-footer-note">Protótipo Visual • Mapa de Recife</div>
+      </div>
+
+      <!-- Barra lateral: Filtros (RF 04) + Resumo -->
+      <aside class="sidebar">
+        <div class="card-box sidebar-section">
+          <div class="sidebar-header">
+            <h3>Filtros de Consulta</h3>
+            <button id="limpar-filtros" class="clear-filters" type="button">Limpar</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-bairro">Bairro</label>
+            <select id="filtro-bairro">
+              <option>Todos os bairros</option>
+              <option>Boa Viagem</option>
+              <option>Casa Forte</option>
+              <option>Ibura</option>
+              <option>Imbiribeira</option>
+              <option>Jaqueira</option>
+              <option>Torre</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-status">Status da Obra</label>
+            <select id="filtro-status">
+              <option>Todos os status</option>
+              <option>Planejada</option>
+              <option>Em andamento</option>
+              <option>Suspensa</option>
+              <option>Concluída</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-tipo">Categoria / Tipo</label>
+            <select id="filtro-tipo">
+              <option>Todas as categorias</option>
+              <option>Educação</option>
+              <option>Infraestrutura e Mobilidade</option>
+              <option>Saúde</option>
+              <option>Lazer e Meio Ambiente</option>
+            </select>
+          </div>
+
+          <div class="filter-group no-margin">
+            <label for="filtro-orgao">Órgão Responsável</label>
+            <select id="filtro-orgao">
+              <option>Todos os órgãos</option>
+              <option>Secretaria de Educação</option>
+              <option>URB Recife / Infraestrutura</option>
+              <option>Secretaria de Saúde</option>
+              <option>Emlurb / Meio Ambiente</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Resumo numérico por status -->
+        <div id="resumo-obras" class="card-box sidebar-section">
+          <div class="sidebar-header">
+            <h3>Resumo das Obras</h3>
+            <span id="total-obras">Total: 0</span>
+          </div>
+          <ul class="summary-list">
+            <li>
+              <span><span class="dot andamento"></span>  Em andamento</span>
+              <span class="summary-count" data-status-count="andamento">0</span>
+            </li>
+            <li>
+              <span><span class="dot planejada"></span>  Planejada</span>
+              <span class="summary-count" data-status-count="planejada">0</span>
+            </li>
+            <li>
+              <span><span class="dot suspensa"></span>  Suspensa</span>
+              <span class="summary-count" data-status-count="suspensa">0</span>
+            </li>
+            <li>
+              <span><span class="dot concluida"></span>  Concluída</span>
+              <span class="summary-count" data-status-count="concluida">0</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. OBRAS EM DESTAQUE -->
+    <section id="obras">
+      <div class="section-header">
+        <div>
+          <h2>Obras em Destaque</h2>
+          <p>Acompanhe status, progresso, prazos e órgãos responsáveis pelas obras cadastradas.</p>
+        </div>
+        <a href="#" class="section-link">Ver todas as obras →</a>
+      </div>
+
+      <div id="obras-grid" class="cards-grid"><p class="obras-message">Carregando obras do banco de dados…</p></div>
+    </section>
+
+    <!-- 4. FAIXA DE FISCALIZAÇÃO POPULAR (RF 13, RF 14, RN 09) -->
+    <section id="fiscalizar" class="citizen-banner">
+      <div class="citizen-info">
+        <div class="citizen-icon">📷</div>
+        <div>
+          <h3>Colabore com a fiscalização!</h3>
+          <p>Envie fotografias, relatos ou registre possíveis irregularidades vinculadas a uma obra cadastrada em Recife.</p>
+        </div>
+      </div>
+
+      <div class="citizen-actions">
+        <a href="#" class="btn-outline">📷 Enviar foto da obra</a>
+        <a href="#" class="btn-primary">⚠ Registrar irregularidade</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. RODAPÉ -->
+  <footer class="footer">
+    <span>ObraCheck • Projeto Extensionista (UNIT) — Transparência e Controle Social</span>
+    <span>Dados sincronizados com o banco de dados da aplicação</span>
+  </footer>
+
+  <section class="assistant" aria-label="Assistente virtual ObraCheck">
+    <div class="assistant-panel" id="assistant-panel" role="dialog" aria-labelledby="assistant-title" aria-modal="false" hidden>
+      <header class="assistant-header">
+        <div class="assistant-avatar" aria-hidden="true">OC</div>
+        <div class="assistant-heading">
+          <h2 id="assistant-title">Assistente ObraCheck</h2>
+          <span>Informações sobre obras do Recife</span>
+        </div>
+        <button class="assistant-close" id="assistant-close" type="button" aria-label="Fechar conversa">×</button>
+      </header>
+      <div class="assistant-messages" id="assistant-messages" aria-live="polite" aria-relevant="additions">
+        <div class="assistant-message assistant-message-bot">Olá! Posso ajudar você a encontrar informações sobre as obras públicas cadastradas. O que deseja saber?</div>
+      </div>
+      <form class="assistant-form" id="assistant-form">
+        <label class="sr-only" for="assistant-input">Digite sua pergunta</label>
+        <textarea id="assistant-input" name="pergunta" rows="1" maxlength="2000" placeholder="Pergunte sobre uma obra..." required></textarea>
+        <button class="assistant-send" id="assistant-send" type="submit" aria-label="Enviar pergunta">➤</button>
+      </form>
+      <p class="assistant-hint">As respostas são geradas com base nas informações disponíveis.</p>
+    </div>
+    <button class="assistant-launcher" id="assistant-launcher" type="button" aria-expanded="false" aria-controls="assistant-panel">
+      <span aria-hidden="true">✦</span><span>Fale com o assistente</span>
+    </button>
+  </section>
+
+  <script>
+    (() => {
+      const assistantApiUrl = '/api/ia/perguntar';
+      const obrasApiUrl = '/api/obras';
+      const obrasGrid = document.getElementById('obras-grid');
+      const searchInput = document.getElementById('busca-obras');
+      const bairroFilter = document.getElementById('filtro-bairro');
+      const statusFilter = document.getElementById('filtro-status');
+      const tipoFilter = document.getElementById('filtro-tipo');
+      const orgaoFilter = document.getElementById('filtro-orgao');
+      let obras = [];
+
+      const normalize = (value) => (value || '').toString().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+      function statusClass(status) {
+        const value = normalize(status);
+        if (value.includes('andamento')) return 'andamento';
+        if (value.includes('planejada')) return 'planejada';
+        if (value.includes('suspensa')) return 'suspensa';
+        if (value.includes('concluida')) return 'concluida';
+        return 'padrao';
+      }
+
+      function coverClass(tipo) {
+        const value = normalize(tipo);
+        if (value.includes('educ') || value.includes('escola')) return 'educacao';
+        if (value.includes('saude')) return 'saude';
+        if (value.includes('lazer') || value.includes('ambiente') || value.includes('praca')) return 'lazer';
+        if (value.includes('infra') || value.includes('mobilidade')) return 'mobilidade';
+        return 'padrao';
+      }
+
+      function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null && text !== '') node.textContent = text;
+        return node;
+      }
+
+      function formatMonth(date) {
+        if (!date) return 'Não informada';
+        const parts = date.split('-');
+        return parts.length >= 2 ? `${parts[1]}/${parts[0]}` : 'Não informada';
+      }
+
+      function createMeta(label, value) {
+        const item = element('div', 'meta-item');
+        item.append(element('strong', '', value || 'Não informado'));
+        item.append(element('span', '', label));
+        return item;
+      }
+
+      function createObraCard(obra) {
+        const stateClass = statusClass(obra.status);
+        const percent = Math.max(0, Math.min(100, Number(obra.percentualConclusao) || 0));
+        const card = element('article', 'obra-card');
+        const cover = element('div', `obra-cover cover-${coverClass(obra.tipoObra)}`);
+        const top = element('div', 'cover-top');
+        top.append(element('span', `badge-status badge-${stateClass}`, `● ${obra.status || 'Status não informado'}`));
+        top.append(element('span', 'badge-categoria', obra.tipoObra || 'Obra pública'));
+        cover.append(top);
+        cover.append(element('span', 'obra-id', `ID #OBR-${String(obra.id ?? '').padStart(3, '0')}`));
+
+        const body = element('div', 'obra-body');
+        body.append(element('h3', 'obra-title', obra.nome || 'Obra sem nome'));
+        body.append(element('p', 'obra-location', `${obra.endereco || 'Endereço não informado'} • ${obra.bairro || 'Recife'}`));
+
+        const progress = element('div', 'progress-wrapper');
+        const progressLabel = element('div', 'progress-label');
+        progressLabel.append(element('span', '', 'Progresso físico'));
+        progressLabel.append(element('span', '', `${percent}%`));
+        progress.append(progressLabel);
+        const track = element('div', 'progress-track');
+        const fill = element('div', `progress-fill fill-${stateClass}`);
+        fill.style.width = `${percent}%`;
+        track.append(fill);
+        progress.append(track);
+        body.append(progress);
+
+        const meta = element('div', 'obra-meta');
+        meta.append(createMeta('Início', formatMonth(obra.dataInicio)));
+        meta.append(createMeta(obra.status === 'Concluída' ? 'Concluída' : 'Previsão', formatMonth(obra.previsaoConclusao)));
+        meta.append(createMeta('Órgão resp.', obra.orgaoResponsavel));
+        body.append(meta);
+        card.append(cover, body);
+        return card;
+      }
+
+      function updateSummary() {
+        const total = document.getElementById('total-obras');
+        total.textContent = `Total: ${obras.length}`;
+        const counts = { andamento: 0, planejada: 0, suspensa: 0, concluida: 0 };
+        obras.forEach((obra) => {
+          const key = statusClass(obra.status);
+          if (Object.hasOwn(counts, key)) counts[key] += 1;
+        });
+        Object.entries(counts).forEach(([key, count]) => {
+          const node = document.querySelector(`[data-status-count="${key}"]`);
+          if (node) node.textContent = count;
+        });
+      }
+
+      function updateMapFeature(obra) {
+        const popup = document.querySelector('.map-popup');
+        if (!obra) {
+          popup.hidden = true;
+          return;
+        }
+        popup.hidden = false;
+        popup.querySelector('.map-popup-thumb').textContent = obra.tipoObra || 'Obra pública';
+        popup.querySelector('.map-popup-info h4').textContent = obra.nome || 'Obra sem nome';
+        const details = popup.querySelectorAll('.map-popup-info p');
+        details[0].textContent = `Bairro: ${obra.bairro || 'Não informado'}`;
+        const state = element('span', `popup-status-${statusClass(obra.status)}`, obra.status || 'Não informado');
+        details[1].replaceChildren(document.createTextNode('Status: '), state);
+        const percent = Math.max(0, Math.min(100, Number(obra.percentualConclusao) || 0));
+        details[2].textContent = `Progresso: ${percent}%`;
+      }
+
+      function fillFilter(select, label, values) {
+        const selected = select.value;
+        select.replaceChildren(new Option(label, ''));
+        [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+          .forEach((value) => select.add(new Option(value, value)));
+        if ([...select.options].some((option) => option.value === selected)) select.value = selected;
+      }
+
+      function updateFilters() {
+        fillFilter(bairroFilter, 'Todos os bairros', obras.map((obra) => obra.bairro));
+        fillFilter(statusFilter, 'Todos os status', obras.map((obra) => obra.status));
+        fillFilter(tipoFilter, 'Todas as categorias', obras.map((obra) => obra.tipoObra));
+        fillFilter(orgaoFilter, 'Todos os órgãos', obras.map((obra) => obra.orgaoResponsavel));
+      }
+
+      function renderObras() {
+        const search = normalize(searchInput.value);
+        const selectedBairro = normalize(bairroFilter.value);
+        const selectedStatus = normalize(statusFilter.value);
+        const selectedTipo = normalize(tipoFilter.value);
+        const selectedOrgao = normalize(orgaoFilter.value);
+        const filtradas = obras.filter((obra) => {
+          const texto = normalize([obra.nome, obra.endereco, obra.bairro, obra.descricao, obra.tipoObra, obra.orgaoResponsavel].join(' '));
+          return (!search || texto.includes(search))
+            && (!selectedBairro || normalize(obra.bairro) === selectedBairro)
+            && (!selectedStatus || normalize(obra.status) === selectedStatus)
+            && (!selectedTipo || normalize(obra.tipoObra) === selectedTipo)
+            && (!selectedOrgao || normalize(obra.orgaoResponsavel) === selectedOrgao);
+        });
+
+        obrasGrid.replaceChildren();
+        if (!filtradas.length) {
+          obrasGrid.append(element('p', 'obras-message', obras.length ? 'Nenhuma obra corresponde aos filtros selecionados.' : 'Nenhuma obra cadastrada no banco de dados.'));
+          return;
+        }
+        filtradas.forEach((obra) => obrasGrid.append(createObraCard(obra)));
+      }
+
+      async function carregarObras() {
+        obrasGrid.replaceChildren(element('p', 'obras-message', 'Carregando obras do banco de dados…'));
+        try {
+          const response = await fetch(obrasApiUrl);
+          if (!response.ok) throw new Error('Não foi possível carregar as obras.');
+          obras = await response.json();
+          if (!Array.isArray(obras)) throw new Error('A resposta da API de obras é inválida.');
+          updateSummary();
+          updateFilters();
+          updateMapFeature(obras[0]);
+          renderObras();
+        } catch (error) {
+          console.error('Erro ao carregar obras:', error);
+          obrasGrid.replaceChildren(element('p', 'obras-message obras-error', 'Não foi possível carregar as obras. Atualize a página ou tente novamente mais tarde.'));
+        }
+      }
+
+      [bairroFilter, statusFilter, tipoFilter, orgaoFilter].forEach((select) => select.addEventListener('change', renderObras));
+      searchInput.addEventListener('input', renderObras);
+      document.getElementById('limpar-filtros').addEventListener('click', () => {
+        searchInput.value = '';
+        [bairroFilter, statusFilter, tipoFilter, orgaoFilter].forEach((select) => { select.value = ''; });
+        renderObras();
+      });
+      carregarObras();
+
+      const panel = document.getElementById('assistant-panel');
+      const launcher = document.getElementById('assistant-launcher');
+      const closeButton = document.getElementById('assistant-close');
+      const form = document.getElementById('assistant-form');
+      const input = document.getElementById('assistant-input');
+      const sendButton = document.getElementById('assistant-send');
+      const messages = document.getElementById('assistant-messages');
+
+      function setOpen(isOpen) {
+        panel.hidden = !isOpen;
+        launcher.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) input.focus();
+      }
+
+      function addMessage(text, kind) {
+        const message = document.createElement('div');
+        message.className = `assistant-message assistant-message-${kind}`;
+        message.textContent = text;
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+        return message;
+      }
+
+      launcher.addEventListener('click', () => setOpen(true));
+      closeButton.addEventListener('click', () => setOpen(false));
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const pergunta = input.value.trim();
+        if (!pergunta || sendButton.disabled) return;
+
+        addMessage(pergunta, 'user');
+        input.value = '';
+        input.style.height = '';
+        sendButton.disabled = true;
+        input.disabled = true;
+        const pending = addMessage('Consultando as informações das obras…', 'bot assistant-pending');
+
+        try {
+          const response = await fetch(assistantApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pergunta })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.erro || 'Não foi possível obter uma resposta agora.');
+          pending.textContent = data.resposta || 'Não encontrei uma resposta para essa pergunta.';
+          pending.classList.remove('assistant-pending');
+        } catch (error) {
+          pending.textContent = error.message || 'Não consegui conectar ao assistente. Tente novamente em instantes.';
+          pending.classList.remove('assistant-pending');
+          pending.classList.add('assistant-error');
+        } finally {
+          sendButton.disabled = false;
+          input.disabled = false;
+          input.focus();
+        }
+      });
+
+      input.addEventListener('input', () => {
+        input.style.height = 'auto';
+        input.style.height = `${Math.min(input.scrollHeight, 100)}px`;
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

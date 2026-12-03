@@ -55,7 +55,7 @@ public class AssistenteIAService {
         String entrada = "Dados atuais das obras cadastradas (JSON):\n" + contexto +
                 "\n\nPergunta do cidadão: " + pergunta;
         Map<String, Object> payload = Map.of(
-                "system_instruction", Map.of("parts", List.of(Map.of("text", instrucoes))),
+                "systemInstruction", Map.of("parts", List.of(Map.of("text", instrucoes))),
                 "contents", List.of(Map.of("role", "user", "parts", List.of(Map.of("text", entrada)))),
                 "generationConfig", Map.of("maxOutputTokens", 500)
         );

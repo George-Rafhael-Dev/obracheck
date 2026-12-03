@@ -24,13 +24,12 @@
       <!-- RF 03: Pesquisa por nome, endereço ou bairro -->
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" placeholder="Pesquisar obra, endereço ou bairro em Recife..." />
+        <input id="busca-obras" type="text" placeholder="Pesquisar obra, endereço ou bairro em Recife..." />
       </div>
 
       <nav class="nav-links">
         <a href="#" class="active">Início</a>
         <a href="#obras">Obras</a>
-        <a href="#assistente">Assistente IA</a>
         <a href="#fiscalizar">Fiscalizar</a>
         <a href="#" class="btn-admin">Área Restrita</a>
       </nav>
@@ -81,12 +80,12 @@
 
         <!-- Card de destaque sobre o pino selecionado -->
         <div class="map-popup">
-          <div class="map-popup-thumb">Escola Municipal</div>
+          <div class="map-popup-thumb">Carregando...</div>
           <div class="map-popup-info">
-            <h4>Reforma da Escola Municipal Maria Antonieta</h4>
-            <p><strong>Bairro:</strong> Boa Viagem</p>
-            <p><strong>Status:</strong> <span class="popup-status-andamento">Em andamento</span></p>
-            <p><strong>Progresso:</strong> 75%</p>
+            <h4>Carregando obra...</h4>
+            <p>Bairro: —</p>
+            <p>Status: —</p>
+            <p>Progresso: —</p>
           </div>
         </div>
 
@@ -98,7 +97,7 @@
         <div class="card-box sidebar-section">
           <div class="sidebar-header">
             <h3>Filtros de Consulta</h3>
-            <span>Limpar</span>
+            <button id="limpar-filtros" class="clear-filters" type="button">Limpar</button>
           </div>
 
           <div class="filter-group">
@@ -149,27 +148,27 @@
         </div>
 
         <!-- Resumo numérico por status -->
-        <div class="card-box sidebar-section">
+        <div id="resumo-obras" class="card-box sidebar-section">
           <div class="sidebar-header">
             <h3>Resumo das Obras</h3>
-            <span>Total: 83</span>
+            <span id="total-obras">Total: 0</span>
           </div>
           <ul class="summary-list">
             <li>
               <span><span class="dot andamento"></span>  Em andamento</span>
-              <span class="summary-count">40</span>
+              <span class="summary-count" data-status-count="andamento">0</span>
             </li>
             <li>
               <span><span class="dot planejada"></span>  Planejada</span>
-              <span class="summary-count">18</span>
+              <span class="summary-count" data-status-count="planejada">0</span>
             </li>
             <li>
               <span><span class="dot suspensa"></span>  Suspensa</span>
-              <span class="summary-count">10</span>
+              <span class="summary-count" data-status-count="suspensa">0</span>
             </li>
             <li>
               <span><span class="dot concluida"></span>  Concluída</span>
-              <span class="summary-count">15</span>
+              <span class="summary-count" data-status-count="concluida">0</span>
             </li>
           </ul>
         </div>
@@ -181,182 +180,12 @@
       <div class="section-header">
         <div>
           <h2>Obras em Destaque</h2>
-          <p>Acompanhe prazos, orçamento, progresso e órgãos responsáveis em Recife (consulta aberta sem login).</p>
+          <p>Acompanhe status, progresso, prazos e órgãos responsáveis pelas obras cadastradas.</p>
         </div>
         <a href="#" class="section-link">Ver todas as obras →</a>
       </div>
 
-      <div class="cards-grid">
-
-        <!-- CARD 1 -->
-        <article class="obra-card">
-          <div class="obra-cover cover-educacao">
-            <div class="cover-top">
-              <span class="badge-status badge-andamento">● Em andamento</span>
-              <span class="badge-categoria">Educação</span>
-            </div>
-            <span class="obra-id">ID #OBR-2026-001</span>
-          </div>
-          <div class="obra-body">
-            <h3 class="obra-title">Reforma da Escola Municipal Maria Antonieta</h3>
-            <p class="obra-location">Av. Conselheiro Aguiar, 1420 • Boa Viagem</p>
-
-            <div class="progress-wrapper">
-              <div class="progress-label">
-                <span>Progresso físico</span>
-                <span>75%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill fill-andamento" style="width: 75%;"></div>
-              </div>
-            </div>
-
-            <div class="obra-meta">
-              <div class="meta-item">
-                <strong>R$ 642 mil</strong>
-                <span>Valor previsto</span>
-              </div>
-              <div class="meta-item">
-                <strong>12/2026</strong>
-                <span>Previsão</span>
-              </div>
-              <div class="meta-item">
-                <strong>Sec. Educação</strong>
-                <span>Órgão resp.</span>
-              </div>
-            </div>
-
-            <a href="#" class="btn-detalhes">Ver detalhes e histórico</a>
-          </div>
-        </article>
-
-        <!-- CARD 2 -->
-        <article class="obra-card">
-          <div class="obra-cover cover-mobilidade">
-            <div class="cover-top">
-              <span class="badge-status badge-planejada">● Planejada</span>
-              <span class="badge-categoria">Infraestrutura</span>
-            </div>
-            <span class="obra-id">ID #OBR-2026-014</span>
-          </div>
-          <div class="obra-body">
-            <h3 class="obra-title">Pavimentação e Drenagem da Rua das Ninfas</h3>
-            <p class="obra-location">Rua das Ninfas, s/n • Boa Vista</p>
-
-            <div class="progress-wrapper">
-              <div class="progress-label">
-                <span>Progresso físico</span>
-                <span>0%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill fill-planejada" style="width: 4%;"></div>
-              </div>
-            </div>
-
-            <div class="obra-meta">
-              <div class="meta-item">
-                <strong>R$ 410 mil</strong>
-                <span>Valor previsto</span>
-              </div>
-              <div class="meta-item">
-                <strong>04/2027</strong>
-                <span>Previsão</span>
-              </div>
-              <div class="meta-item">
-                <strong>URB Recife</strong>
-                <span>Órgão resp.</span>
-              </div>
-            </div>
-
-            <a href="#" class="btn-detalhes">Ver detalhes e histórico</a>
-          </div>
-        </article>
-
-        <!-- CARD 3 -->
-        <article class="obra-card">
-          <div class="obra-cover cover-saude">
-            <div class="cover-top">
-              <span class="badge-status badge-suspensa">● Suspensa</span>
-              <span class="badge-categoria">Saúde</span>
-            </div>
-            <span class="obra-id">ID #OBR-2026-027</span>
-          </div>
-          <div class="obra-body">
-            <h3 class="obra-title">Construção da Unidade de Saúde da Família</h3>
-            <p class="obra-location">Av. Dois Rios, 890 • Ibura</p>
-
-            <div class="progress-wrapper">
-              <div class="progress-label">
-                <span>Progresso físico</span>
-                <span>30%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill fill-suspensa" style="width: 30%;"></div>
-              </div>
-            </div>
-
-            <div class="obra-meta">
-              <div class="meta-item">
-                <strong>R$ 1,2 mi</strong>
-                <span>Valor previsto</span>
-              </div>
-              <div class="meta-item">
-                <strong>06/2027</strong>
-                <span>Previsão</span>
-              </div>
-              <div class="meta-item">
-                <strong>Sec. Saúde</strong>
-                <span>Órgão resp.</span>
-              </div>
-            </div>
-
-            <a href="#" class="btn-detalhes">Ver detalhes e histórico</a>
-          </div>
-        </article>
-
-        <!-- CARD 4 -->
-        <article class="obra-card">
-          <div class="obra-cover cover-lazer">
-            <div class="cover-top">
-              <span class="badge-status badge-concluida">● Concluída</span>
-              <span class="badge-categoria">Meio Ambiente</span>
-            </div>
-            <span class="obra-id">ID #OBR-2026-009</span>
-          </div>
-          <div class="obra-body">
-            <h3 class="obra-title">Requalificação da Praça do Parque da Jaqueira</h3>
-            <p class="obra-location">Rua do Futuro, 959 • Jaqueira</p>
-
-            <div class="progress-wrapper">
-              <div class="progress-label">
-                <span>Progresso físico</span>
-                <span>100%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill fill-concluida" style="width: 100%;"></div>
-              </div>
-            </div>
-
-            <div class="obra-meta">
-              <div class="meta-item">
-                <strong>R$ 320 mil</strong>
-                <span>Valor previsto</span>
-              </div>
-              <div class="meta-item">
-                <strong>09/2026</strong>
-                <span>Concluída em</span>
-              </div>
-              <div class="meta-item">
-                <strong>Emlurb</strong>
-                <span>Órgão resp.</span>
-              </div>
-            </div>
-
-            <a href="#" class="btn-detalhes">Ver detalhes e histórico</a>
-          </div>
-        </article>
-
-      </div>
+      <div id="obras-grid" class="cards-grid"><p class="obras-message">Carregando obras do banco de dados…</p></div>
     </section>
 
     <!-- 4. FAIXA DE FISCALIZAÇÃO POPULAR (RF 13, RF 14, RN 09) -->
@@ -375,102 +204,285 @@
       </div>
     </section>
 
-    <section id="assistente" class="assistant-section" aria-labelledby="assistant-title">
-      <div class="assistant-heading">
-        <div>
-          <h2 id="assistant-title">Assistente ObraCheck</h2>
-          <p>Tire dúvidas sobre as obras cadastradas em Recife.</p>
-        </div>
-        <span class="assistant-badge">IA sobre obras</span>
-      </div>
-
-      <div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
-        <p class="assistant-message assistant-message--bot">Olá! Posso ajudar com informações das obras cadastradas. O que você gostaria de saber?</p>
-      </div>
-
-      <form id="assistant-form" class="assistant-form">
-        <label class="sr-only" for="assistant-question">Sua pergunta sobre as obras</label>
-        <textarea id="assistant-question" name="pergunta" rows="2" maxlength="2000"
-          placeholder="Ex.: Quais obras estão em andamento em Boa Viagem?" required></textarea>
-        <div class="assistant-form-footer">
-          <span id="assistant-status" class="assistant-status" role="status">Até 2000 caracteres</span>
-          <button id="assistant-submit" class="assistant-submit" type="submit">Enviar pergunta</button>
-        </div>
-      </form>
-    </section>
-
   </main>
 
   <!-- 5. RODAPÉ -->
   <footer class="footer">
     <span>ObraCheck • Projeto Extensionista (UNIT) — Transparência e Controle Social</span>
-    <span>Protótipo Front-End Estático (HTML5 + CSS3)</span>
+    <span>Dados sincronizados com o banco de dados da aplicação</span>
   </footer>
+
+  <section class="assistant" aria-label="Assistente virtual ObraCheck">
+    <div class="assistant-panel" id="assistant-panel" role="dialog" aria-labelledby="assistant-title" aria-modal="false" hidden>
+      <header class="assistant-header">
+        <div class="assistant-avatar" aria-hidden="true">OC</div>
+        <div class="assistant-heading">
+          <h2 id="assistant-title">Assistente ObraCheck</h2>
+          <span>Informações sobre obras do Recife</span>
+        </div>
+        <button class="assistant-close" id="assistant-close" type="button" aria-label="Fechar conversa">×</button>
+      </header>
+      <div class="assistant-messages" id="assistant-messages" aria-live="polite" aria-relevant="additions">
+        <div class="assistant-message assistant-message-bot">Olá! Posso ajudar você a encontrar informações sobre as obras públicas cadastradas. O que deseja saber?</div>
+      </div>
+      <form class="assistant-form" id="assistant-form">
+        <label class="sr-only" for="assistant-input">Digite sua pergunta</label>
+        <textarea id="assistant-input" name="pergunta" rows="1" maxlength="2000" placeholder="Pergunte sobre uma obra..." required></textarea>
+        <button class="assistant-send" id="assistant-send" type="submit" aria-label="Enviar pergunta">➤</button>
+      </form>
+      <p class="assistant-hint">As respostas são geradas com base nas informações disponíveis.</p>
+    </div>
+    <button class="assistant-launcher" id="assistant-launcher" type="button" aria-expanded="false" aria-controls="assistant-panel">
+      <span aria-hidden="true">✦</span><span>Fale com o assistente</span>
+    </button>
+  </section>
 
   <script>
     (() => {
-      const apiBase = window.location.protocol === "file:"
-        ? "http://localhost:8080"
-        : window.location.port === "8080"
-          ? ""
-          : `${window.location.protocol}//${window.location.hostname}:8080`;
-      const form = document.getElementById("assistant-form");
-      const questionInput = document.getElementById("assistant-question");
-      const messages = document.getElementById("assistant-messages");
-      const status = document.getElementById("assistant-status");
-      const submit = document.getElementById("assistant-submit");
+      const assistantApiUrl = '/api/ia/perguntar';
+      const obrasApiUrl = '/api/obras';
+      const obrasGrid = document.getElementById('obras-grid');
+      const searchInput = document.getElementById('busca-obras');
+      const bairroFilter = document.getElementById('filtro-bairro');
+      const statusFilter = document.getElementById('filtro-status');
+      const tipoFilter = document.getElementById('filtro-tipo');
+      const orgaoFilter = document.getElementById('filtro-orgao');
+      let obras = [];
+
+      const normalize = (value) => (value || '').toString().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+      function statusClass(status) {
+        const value = normalize(status);
+        if (value.includes('andamento')) return 'andamento';
+        if (value.includes('planejada')) return 'planejada';
+        if (value.includes('suspensa')) return 'suspensa';
+        if (value.includes('concluida')) return 'concluida';
+        return 'padrao';
+      }
+
+      function coverClass(tipo) {
+        const value = normalize(tipo);
+        if (value.includes('educ') || value.includes('escola')) return 'educacao';
+        if (value.includes('saude')) return 'saude';
+        if (value.includes('lazer') || value.includes('ambiente') || value.includes('praca')) return 'lazer';
+        if (value.includes('infra') || value.includes('mobilidade')) return 'mobilidade';
+        return 'padrao';
+      }
+
+      function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null && text !== '') node.textContent = text;
+        return node;
+      }
+
+      function formatMonth(date) {
+        if (!date) return 'Não informada';
+        const parts = date.split('-');
+        return parts.length >= 2 ? `${parts[1]}/${parts[0]}` : 'Não informada';
+      }
+
+      function createMeta(label, value) {
+        const item = element('div', 'meta-item');
+        item.append(element('strong', '', value || 'Não informado'));
+        item.append(element('span', '', label));
+        return item;
+      }
+
+      function createObraCard(obra) {
+        const stateClass = statusClass(obra.status);
+        const percent = Math.max(0, Math.min(100, Number(obra.percentualConclusao) || 0));
+        const card = element('article', 'obra-card');
+        const cover = element('div', `obra-cover cover-${coverClass(obra.tipoObra)}`);
+        const top = element('div', 'cover-top');
+        top.append(element('span', `badge-status badge-${stateClass}`, `● ${obra.status || 'Status não informado'}`));
+        top.append(element('span', 'badge-categoria', obra.tipoObra || 'Obra pública'));
+        cover.append(top);
+        cover.append(element('span', 'obra-id', `ID #OBR-${String(obra.id ?? '').padStart(3, '0')}`));
+
+        const body = element('div', 'obra-body');
+        body.append(element('h3', 'obra-title', obra.nome || 'Obra sem nome'));
+        body.append(element('p', 'obra-location', `${obra.endereco || 'Endereço não informado'} • ${obra.bairro || 'Recife'}`));
+
+        const progress = element('div', 'progress-wrapper');
+        const progressLabel = element('div', 'progress-label');
+        progressLabel.append(element('span', '', 'Progresso físico'));
+        progressLabel.append(element('span', '', `${percent}%`));
+        progress.append(progressLabel);
+        const track = element('div', 'progress-track');
+        const fill = element('div', `progress-fill fill-${stateClass}`);
+        fill.style.width = `${percent}%`;
+        track.append(fill);
+        progress.append(track);
+        body.append(progress);
+
+        const meta = element('div', 'obra-meta');
+        meta.append(createMeta('Início', formatMonth(obra.dataInicio)));
+        meta.append(createMeta(obra.status === 'Concluída' ? 'Concluída' : 'Previsão', formatMonth(obra.previsaoConclusao)));
+        meta.append(createMeta('Órgão resp.', obra.orgaoResponsavel));
+        body.append(meta);
+        card.append(cover, body);
+        return card;
+      }
+
+      function updateSummary() {
+        const total = document.getElementById('total-obras');
+        total.textContent = `Total: ${obras.length}`;
+        const counts = { andamento: 0, planejada: 0, suspensa: 0, concluida: 0 };
+        obras.forEach((obra) => {
+          const key = statusClass(obra.status);
+          if (Object.hasOwn(counts, key)) counts[key] += 1;
+        });
+        Object.entries(counts).forEach(([key, count]) => {
+          const node = document.querySelector(`[data-status-count="${key}"]`);
+          if (node) node.textContent = count;
+        });
+      }
+
+      function updateMapFeature(obra) {
+        const popup = document.querySelector('.map-popup');
+        if (!obra) {
+          popup.hidden = true;
+          return;
+        }
+        popup.hidden = false;
+        popup.querySelector('.map-popup-thumb').textContent = obra.tipoObra || 'Obra pública';
+        popup.querySelector('.map-popup-info h4').textContent = obra.nome || 'Obra sem nome';
+        const details = popup.querySelectorAll('.map-popup-info p');
+        details[0].textContent = `Bairro: ${obra.bairro || 'Não informado'}`;
+        const state = element('span', `popup-status-${statusClass(obra.status)}`, obra.status || 'Não informado');
+        details[1].replaceChildren(document.createTextNode('Status: '), state);
+        const percent = Math.max(0, Math.min(100, Number(obra.percentualConclusao) || 0));
+        details[2].textContent = `Progresso: ${percent}%`;
+      }
+
+      function fillFilter(select, label, values) {
+        const selected = select.value;
+        select.replaceChildren(new Option(label, ''));
+        [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+          .forEach((value) => select.add(new Option(value, value)));
+        if ([...select.options].some((option) => option.value === selected)) select.value = selected;
+      }
+
+      function updateFilters() {
+        fillFilter(bairroFilter, 'Todos os bairros', obras.map((obra) => obra.bairro));
+        fillFilter(statusFilter, 'Todos os status', obras.map((obra) => obra.status));
+        fillFilter(tipoFilter, 'Todas as categorias', obras.map((obra) => obra.tipoObra));
+        fillFilter(orgaoFilter, 'Todos os órgãos', obras.map((obra) => obra.orgaoResponsavel));
+      }
+
+      function renderObras() {
+        const search = normalize(searchInput.value);
+        const selectedBairro = normalize(bairroFilter.value);
+        const selectedStatus = normalize(statusFilter.value);
+        const selectedTipo = normalize(tipoFilter.value);
+        const selectedOrgao = normalize(orgaoFilter.value);
+        const filtradas = obras.filter((obra) => {
+          const texto = normalize([obra.nome, obra.endereco, obra.bairro, obra.descricao, obra.tipoObra, obra.orgaoResponsavel].join(' '));
+          return (!search || texto.includes(search))
+            && (!selectedBairro || normalize(obra.bairro) === selectedBairro)
+            && (!selectedStatus || normalize(obra.status) === selectedStatus)
+            && (!selectedTipo || normalize(obra.tipoObra) === selectedTipo)
+            && (!selectedOrgao || normalize(obra.orgaoResponsavel) === selectedOrgao);
+        });
+
+        obrasGrid.replaceChildren();
+        if (!filtradas.length) {
+          obrasGrid.append(element('p', 'obras-message', obras.length ? 'Nenhuma obra corresponde aos filtros selecionados.' : 'Nenhuma obra cadastrada no banco de dados.'));
+          return;
+        }
+        filtradas.forEach((obra) => obrasGrid.append(createObraCard(obra)));
+      }
+
+      async function carregarObras() {
+        obrasGrid.replaceChildren(element('p', 'obras-message', 'Carregando obras do banco de dados…'));
+        try {
+          const response = await fetch(obrasApiUrl);
+          if (!response.ok) throw new Error('Não foi possível carregar as obras.');
+          obras = await response.json();
+          if (!Array.isArray(obras)) throw new Error('A resposta da API de obras é inválida.');
+          updateSummary();
+          updateFilters();
+          updateMapFeature(obras[0]);
+          renderObras();
+        } catch (error) {
+          console.error('Erro ao carregar obras:', error);
+          obrasGrid.replaceChildren(element('p', 'obras-message obras-error', 'Não foi possível carregar as obras. Atualize a página ou tente novamente mais tarde.'));
+        }
+      }
+
+      [bairroFilter, statusFilter, tipoFilter, orgaoFilter].forEach((select) => select.addEventListener('change', renderObras));
+      searchInput.addEventListener('input', renderObras);
+      document.getElementById('limpar-filtros').addEventListener('click', () => {
+        searchInput.value = '';
+        [bairroFilter, statusFilter, tipoFilter, orgaoFilter].forEach((select) => { select.value = ''; });
+        renderObras();
+      });
+      carregarObras();
+
+      const panel = document.getElementById('assistant-panel');
+      const launcher = document.getElementById('assistant-launcher');
+      const closeButton = document.getElementById('assistant-close');
+      const form = document.getElementById('assistant-form');
+      const input = document.getElementById('assistant-input');
+      const sendButton = document.getElementById('assistant-send');
+      const messages = document.getElementById('assistant-messages');
+
+      function setOpen(isOpen) {
+        panel.hidden = !isOpen;
+        launcher.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) input.focus();
+      }
 
       function addMessage(text, kind) {
-        const message = document.createElement("p");
-        message.className = `assistant-message assistant-message--${kind}`;
+        const message = document.createElement('div');
+        message.className = `assistant-message assistant-message-${kind}`;
         message.textContent = text;
         messages.appendChild(message);
         messages.scrollTop = messages.scrollHeight;
+        return message;
       }
 
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const pergunta = questionInput.value.trim();
-        if (!pergunta) {
-          questionInput.focus();
-          return;
-        }
+      launcher.addEventListener('click', () => setOpen(true));
+      closeButton.addEventListener('click', () => setOpen(false));
 
-        addMessage(pergunta, "user");
-        questionInput.value = "";
-        questionInput.disabled = true;
-        submit.disabled = true;
-        status.textContent = "Consultando as obras...";
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const pergunta = input.value.trim();
+        if (!pergunta || sendButton.disabled) return;
+
+        addMessage(pergunta, 'user');
+        input.value = '';
+        input.style.height = '';
+        sendButton.disabled = true;
+        input.disabled = true;
+        const pending = addMessage('Consultando as informações das obras…', 'bot assistant-pending');
 
         try {
-          const response = await fetch(`${apiBase}/api/ia/perguntar`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          const response = await fetch(assistantApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ pergunta })
           });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok) {
-            if (response.status === 503) {
-              throw new Error("O assistente está indisponível porque a chave da API não foi configurada no servidor.");
-            }
-            if (response.status === 400) {
-              throw new Error(data.erro || "Confira sua pergunta e tente novamente.");
-            }
-            throw new Error(data.erro || "Não foi possível consultar o assistente agora. Tente novamente.");
-          }
-          addMessage(data.resposta || "O assistente não retornou uma resposta.", "bot");
-          status.textContent = "Até 2000 caracteres";
+          if (!response.ok) throw new Error(data.erro || 'Não foi possível obter uma resposta agora.');
+          pending.textContent = data.resposta || 'Não encontrei uma resposta para essa pergunta.';
+          pending.classList.remove('assistant-pending');
         } catch (error) {
-          const mensagem = error instanceof TypeError
-            ? "Não foi possível conectar ao servidor. Verifique se o ObraCheck está em execução e tente novamente."
-            : error.message;
-          addMessage(mensagem, "error");
-          status.textContent = "Falha ao consultar";
+          pending.textContent = error.message || 'Não consegui conectar ao assistente. Tente novamente em instantes.';
+          pending.classList.remove('assistant-pending');
+          pending.classList.add('assistant-error');
         } finally {
-          questionInput.disabled = false;
-          submit.disabled = false;
-          questionInput.focus();
+          sendButton.disabled = false;
+          input.disabled = false;
+          input.focus();
         }
+      });
+
+      input.addEventListener('input', () => {
+        input.style.height = 'auto';
+        input.style.height = `${Math.min(input.scrollHeight, 100)}px`;
       });
     })();
   </script>
