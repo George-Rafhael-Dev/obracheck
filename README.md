@@ -47,13 +47,17 @@ A plataforma busca proporcionar mais transparência, permitindo que os cidadãos
 ObraCheck/
 ├── src/
 │   └── main/
-│       └── java/
-│           └── com/obracheck/
-│               ├── controller/
-│               ├── dto/
-│               ├── model/
-│               ├── repository/
-│               └── service/
+│       ├── java/
+│       │   └── com/obracheck/
+│       │       ├── controller/...
+│       │       ├── dto/...
+│       │       ├── model/...
+│       │       ├── repository/...
+│       │       └── service/...
+│       └── resources/
+│           ├── static/...
+│           └── application.properties
+├── docs/...
 ├── pom.xml
 └── README.md
 ```

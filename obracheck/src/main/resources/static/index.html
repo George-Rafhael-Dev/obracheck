@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ObraCheck — Acompanhamento e Fiscalização de Obras Públicas em Recife</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- 1. CABEÇALHO -->
+  <header class="topbar">
+    <div class="topbar-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">OC</div>
+        <div class="brand-text">
+          <strong>ObraCheck</strong>
+          <span>Transparência Pública • Recife/PE</span>
+        </div>
+      </a>
+
+      <!-- RF 03: Pesquisa por nome, endereço ou bairro -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Pesquisar obra, endereço ou bairro em Recife..." />
+      </div>
+
+      <nav class="nav-links">
+        <a href="#" class="active">Início</a>
+        <a href="#obras">Obras</a>
+        <a href="#assistente">Assistente IA</a>
+        <a href="#fiscalizar">Fiscalizar</a>
+        <a href="#" class="btn-admin">Área Restrita</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. CONTEÚDO PRINCIPAL -->
+  <main class="main-wrapper">
+
+    <!-- BLOCO SUPERIOR: MAPA + FILTROS LATERAIS -->
+    <section class="top-grid">
+
+      <!-- Mapa ilustrativo de Recife -->
+      <div class="card-box map-panel">
+        <div class="map-grid-lines"></div>
+        <div class="map-river"></div>
+        <div class="map-coast"></div>
+
+        <!-- Nomes de bairros de Recife -->
+        <span class="map-label" style="top: 24%; left: 26%;">Casa Forte</span>
+        <span class="map-label" style="top: 32%; left: 52%;">Torre</span>
+        <span class="map-label" style="top: 52%; left: 40%;">Recife</span>
+        <span class="map-label" style="top: 74%; left: 25%;">Imbiribeira</span>
+        <span class="map-label" style="top: 76%; left: 54%;">Boa Viagem</span>
+
+        <!-- Legenda padronizada conforme RN 04 -->
+        <div class="map-legend">
+          <div class="legend-item"><span class="dot andamento"></span> Em andamento</div>
+          <div class="legend-item"><span class="dot planejada"></span> Planejada</div>
+          <div class="legend-item"><span class="dot suspensa"></span> Suspensa</div>
+          <div class="legend-item"><span class="dot concluida"></span> Concluída</div>
+        </div>
+
+        <!-- Controles de zoom -->
+        <div class="map-zoom">
+          <span>+</span>
+          <span>−</span>
+        </div>
+
+        <!-- Pinos espalhados pelo mapa -->
+        <span class="pin" style="background: var(--status-planejada); top: 30%; left: 19%;"></span>
+        <span class="pin" style="background: var(--status-concluida); top: 28%; left: 38%;"></span>
+        <span class="pin" style="background: var(--status-suspensa); top: 56%; left: 23%;"></span>
+        <span class="pin" style="background: var(--status-suspensa); top: 58%; left: 37%;"></span>
+        <span class="pin" style="background: var(--status-concluida); top: 68%; left: 44%;"></span>
+        <span class="pin" style="background: var(--status-planejada); top: 24%; left: 68%;"></span>
+        <span class="pin active-pin" style="background: var(--status-andamento); top: 62%; left: 60%;"></span>
+
+        <!-- Card de destaque sobre o pino selecionado -->
+        <div class="map-popup">
+          <div class="map-popup-thumb">Escola Municipal</div>
+          <div class="map-popup-info">
+            <h4>Reforma da Escola Municipal Maria Antonieta</h4>
+            <p><strong>Bairro:</strong> Boa Viagem</p>
+            <p><strong>Status:</strong> <span class="popup-status-andamento">Em andamento</span></p>
+            <p><strong>Progresso:</strong> 75%</p>
+          </div>
+        </div>
+
+        <div class="map-footer-note">Protótipo Visual • Mapa de Recife</div>
+      </div>
+
+      <!-- Barra lateral: Filtros (RF 04) + Resumo -->
+      <aside class="sidebar">
+        <div class="card-box sidebar-section">
+          <div class="sidebar-header">
+            <h3>Filtros de Consulta</h3>
+            <span>Limpar</span>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-bairro">Bairro</label>
+            <select id="filtro-bairro">
+              <option>Todos os bairros</option>
+              <option>Boa Viagem</option>
+              <option>Casa Forte</option>
+              <option>Ibura</option>
+              <option>Imbiribeira</option>
+              <option>Jaqueira</option>
+              <option>Torre</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-status">Status da Obra</label>
+            <select id="filtro-status">
+              <option>Todos os status</option>
+              <option>Planejada</option>
+              <option>Em andamento</option>
+              <option>Suspensa</option>
+              <option>Concluída</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-tipo">Categoria / Tipo</label>
+            <select id="filtro-tipo">
+              <option>Todas as categorias</option>
+              <option>Educação</option>
+              <option>Infraestrutura e Mobilidade</option>
+              <option>Saúde</option>
+              <option>Lazer e Meio Ambiente</option>
+            </select>
+          </div>
+
+          <div class="filter-group no-margin">
+            <label for="filtro-orgao">Órgão Responsável</label>
+            <select id="filtro-orgao">
+              <option>Todos os órgãos</option>
+              <option>Secretaria de Educação</option>
+              <option>URB Recife / Infraestrutura</option>
+              <option>Secretaria de Saúde</option>
+              <option>Emlurb / Meio Ambiente</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Resumo numérico por status -->
+        <div class="card-box sidebar-section">
+          <div class="sidebar-header">
+            <h3>Resumo das Obras</h3>
+            <span>Total: 83</span>
+          </div>
+          <ul class="summary-list">
+            <li>
+              <span><span class="dot andamento"></span>  Em andamento</span>
+              <span class="summary-count">40</span>
+            </li>
+            <li>
+              <span><span class="dot planejada"></span>  Planejada</span>
+              <span class="summary-count">18</span>
+            </li>
+            <li>
+              <span><span class="dot suspensa"></span>  Suspensa</span>
+              <span class="summary-count">10</span>
+            </li>
+            <li>
+              <span><span class="dot concluida"></span>  Concluída</span>
+              <span class="summary-count">15</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. OBRAS EM DESTAQUE -->
+    <section id="obras">
+      <div class="section-header">
+        <div>
+          <h2>Obras em Destaque</h2>
+          <p>Acompanhe prazos, orçamento, progresso e órgãos responsáveis em Recife (consulta aberta sem login).</p>
+        </div>
+        <a href="#" class="section-link">Ver todas as obras →</a>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- CARD 1 -->
+        <article class="obra-card">
+          <div class="obra-cover cover-educacao">
+            <div class="cover-top">
+              <span class="badge-status badge-andamento">● Em andamento</span>
+              <span class="badge-categoria">Educação</span>
+            </div>
+            <span class="obra-id">ID #OBR-2026-001</span>
+          </div>
+          <div class="obra-body">
+            <h3 class="obra-title">Reforma da Escola Municipal Maria Antonieta</h3>
+            <p class="obra-location">Av. Conselheiro Aguiar, 1420 • Boa Viagem</p>
+
+            <div class="progress-wrapper">
+              <div class="progress-label">
+                <span>Progresso físico</span>
+                <span>75%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-andamento" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <div class="obra-meta">
+              <div class="meta-item">
+                <strong>R$ 642 mil</strong>
+                <span>Valor previsto</span>
+              </div>
+              <div class="meta-item">
+                <strong>12/2026</strong>
+                <span>Previsão</span>
+              </div>
+              <div class="meta-item">
+                <strong>Sec. Educação</strong>
+                <span>Órgão resp.</span>
+              </div>
+            </div>
+
+            <a href="#" class="btn-detalhes">Ver detalhes e histórico</a>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="obra-card">
+          <div class="obra-cover cover-mobilidade">
+            <div class="cover-top">
+              <span class="badge-status badge-planejada">● Planejada</span>
+              <span class="badge-categoria">Infraestrutura</span>
+            </div>
+            <span class="obra-id">ID #OBR-2026-014</span>
+          </div>
+          <div class="obra-body">
+            <h3 class="obra-title">Pavimentação e Drenagem da Rua das Ninfas</h3>
+            <p class="obra-location">Rua das Ninfas, s/n • Boa Vista</p>
+
+            <div class="progress-wrapper">
+              <div class="progress-label">
+                <span>Progresso físico</span>
+                <span>0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-planejada" style="width: 4%;"></div>
+              </div>
+            </div>
+
+            <div class="obra-meta">
+              <div class="meta-item">
+                <strong>R$ 410 mil</strong>
+                <span>Valor previsto</span>
+              </div>
+              <div class="meta-item">
+                <strong>04/2027</strong>
+                <span>Previsão</span>
+              </div>
+              <div class="meta-item">
+                <strong>URB Recife</strong>
+                <span>Órgão resp.</span>
+              </div>
+            </div>
+
+            <a href="#" class="btn-detalhes">Ver detalhes e histórico</a>
+          </div>
+        </article>
+
+        <!-- CARD 3 -->
+        <article class="obra-card">
+          <div class="obra-cover cover-saude">
+            <div class="cover-top">
+              <span class="badge-status badge-suspensa">● Suspensa</span>
+              <span class="badge-categoria">Saúde</span>
+            </div>
+            <span class="obra-id">ID #OBR-2026-027</span>
+          </div>
+          <div class="obra-body">
+            <h3 class="obra-title">Construção da Unidade de Saúde da Família</h3>
+            <p class="obra-location">Av. Dois Rios, 890 • Ibura</p>
+
+            <div class="progress-wrapper">
+              <div class="progress-label">
+                <span>Progresso físico</span>
+                <span>30%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-suspensa" style="width: 30%;"></div>
+              </div>
+            </div>
+
+            <div class="obra-meta">
+              <div class="meta-item">
+                <strong>R$ 1,2 mi</strong>
+                <span>Valor previsto</span>
+              </div>
+              <div class="meta-item">
+                <strong>06/2027</strong>
+                <span>Previsão</span>
+              </div>
+              <div class="meta-item">
+                <strong>Sec. Saúde</strong>
+                <span>Órgão resp.</span>
+              </div>
+            </div>
+
+            <a href="#" class="btn-detalhes">Ver detalhes e histórico</a>
+          </div>
+        </article>
+
+        <!-- CARD 4 -->
+        <article class="obra-card">
+          <div class="obra-cover cover-lazer">
+            <div class="cover-top">
+              <span class="badge-status badge-concluida">● Concluída</span>
+              <span class="badge-categoria">Meio Ambiente</span>
+            </div>
+            <span class="obra-id">ID #OBR-2026-009</span>
+          </div>
+          <div class="obra-body">
+            <h3 class="obra-title">Requalificação da Praça do Parque da Jaqueira</h3>
+            <p class="obra-location">Rua do Futuro, 959 • Jaqueira</p>
+
+            <div class="progress-wrapper">
+              <div class="progress-label">
+                <span>Progresso físico</span>
+                <span>100%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-concluida" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="obra-meta">
+              <div class="meta-item">
+                <strong>R$ 320 mil</strong>
+                <span>Valor previsto</span>
+              </div>
+              <div class="meta-item">
+                <strong>09/2026</strong>
+                <span>Concluída em</span>
+              </div>
+              <div class="meta-item">
+                <strong>Emlurb</strong>
+                <span>Órgão resp.</span>
+              </div>
+            </div>
+
+            <a href="#" class="btn-detalhes">Ver detalhes e histórico</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. FAIXA DE FISCALIZAÇÃO POPULAR (RF 13, RF 14, RN 09) -->
+    <section id="fiscalizar" class="citizen-banner">
+      <div class="citizen-info">
+        <div class="citizen-icon">📷</div>
+        <div>
+          <h3>Colabore com a fiscalização!</h3>
+          <p>Envie fotografias, relatos ou registre possíveis irregularidades vinculadas a uma obra cadastrada em Recife.</p>
+        </div>
+      </div>
+
+      <div class="citizen-actions">
+        <a href="#" class="btn-outline">📷 Enviar foto da obra</a>
+        <a href="#" class="btn-primary">⚠ Registrar irregularidade</a>
+      </div>
+    </section>
+
+    <section id="assistente" class="assistant-section" aria-labelledby="assistant-title">
+      <div class="assistant-heading">
+        <div>
+          <h2 id="assistant-title">Assistente ObraCheck</h2>
+          <p>Tire dúvidas sobre as obras cadastradas em Recife.</p>
+        </div>
+        <span class="assistant-badge">IA sobre obras</span>
+      </div>
+
+      <div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <p class="assistant-message assistant-message--bot">Olá! Posso ajudar com informações das obras cadastradas. O que você gostaria de saber?</p>
+      </div>
+
+      <form id="assistant-form" class="assistant-form">
+        <label class="sr-only" for="assistant-question">Sua pergunta sobre as obras</label>
+        <textarea id="assistant-question" name="pergunta" rows="2" maxlength="2000"
+          placeholder="Ex.: Quais obras estão em andamento em Boa Viagem?" required></textarea>
+        <div class="assistant-form-footer">
+          <span id="assistant-status" class="assistant-status" role="status">Até 2000 caracteres</span>
+          <button id="assistant-submit" class="assistant-submit" type="submit">Enviar pergunta</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- 5. RODAPÉ -->
+  <footer class="footer">
+    <span>ObraCheck • Projeto Extensionista (UNIT) — Transparência e Controle Social</span>
+    <span>Protótipo Front-End Estático (HTML5 + CSS3)</span>
+  </footer>
+
+  <script>
+    (() => {
+      const apiBase = window.location.protocol === "file:"
+        ? "http://localhost:8080"
+        : window.location.port === "8080"
+          ? ""
+          : `${window.location.protocol}//${window.location.hostname}:8080`;
+      const form = document.getElementById("assistant-form");
+      const questionInput = document.getElementById("assistant-question");
+      const messages = document.getElementById("assistant-messages");
+      const status = document.getElementById("assistant-status");
+      const submit = document.getElementById("assistant-submit");
+
+      function addMessage(text, kind) {
+        const message = document.createElement("p");
+        message.className = `assistant-message assistant-message--${kind}`;
+        message.textContent = text;
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const pergunta = questionInput.value.trim();
+        if (!pergunta) {
+          questionInput.focus();
+          return;
+        }
+
+        addMessage(pergunta, "user");
+        questionInput.value = "";
+        questionInput.disabled = true;
+        submit.disabled = true;
+        status.textContent = "Consultando as obras...";
+
+        try {
+          const response = await fetch(`${apiBase}/api/ia/perguntar`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ pergunta })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            if (response.status === 503) {
+              throw new Error("O assistente está indisponível porque a chave da API não foi configurada no servidor.");
+            }
+            if (response.status === 400) {
+              throw new Error(data.erro || "Confira sua pergunta e tente novamente.");
+            }
+            throw new Error(data.erro || "Não foi possível consultar o assistente agora. Tente novamente.");
+          }
+          addMessage(data.resposta || "O assistente não retornou uma resposta.", "bot");
+          status.textContent = "Até 2000 caracteres";
+        } catch (error) {
+          const mensagem = error instanceof TypeError
+            ? "Não foi possível conectar ao servidor. Verifique se o ObraCheck está em execução e tente novamente."
+            : error.message;
+          addMessage(mensagem, "error");
+          status.textContent = "Falha ao consultar";
+        } finally {
+          questionInput.disabled = false;
+          submit.disabled = false;
+          questionInput.focus();
+        }
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
